@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "@mini-opencode/app/*": ["./packages/app/src/*"],
+      "@mini-opencode/core": ["./packages/core/src/index.ts"],
+      "@mini-opencode/core/*": ["./packages/core/src/*"],
+      "@mini-opencode/protocol": ["./packages/protocol/src/index.ts"],
+      "@mini-opencode/protocol/*": ["./packages/protocol/src/*"],
+      "@mini-opencode/provider": ["./packages/provider/src/index.ts"],
+      "@mini-opencode/provider/*": ["./packages/provider/src/*"],
+      "@mini-opencode/schema": ["./packages/schema/src/index.ts"],
+      "@mini-opencode/schema/*": ["./packages/schema/src/*"]
+    }
+  }
+}

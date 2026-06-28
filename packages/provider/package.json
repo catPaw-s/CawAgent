@@ -1,0 +1,19 @@
+{
+  "name": "@mini-opencode/provider",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^1.2.10",
+    "ai": "^4.3.16"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
