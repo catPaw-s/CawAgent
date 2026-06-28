@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Send, TerminalSquare } from "lucide-react"
 import { Button } from "./components/ui/button"
+import { Input } from "./components/ui/input"
 import { Textarea } from "./components/ui/textarea"
 
 type SessionInfo = {
@@ -14,6 +15,13 @@ type Message = {
   content: string
 }
 
+type DeepSeekConfig = {
+  provider: "deepseek"
+  apiKey: string
+  baseURL: string
+  model: string
+}
+
 const serverURL = import.meta.env.VITE_SERVER_URL ?? "http://127.0.0.1:43110"
 
 export function App() {
@@ -22,6 +30,14 @@ export function App() {
   const [messages, setMessages] = useState<Message[]>([])
   const [prompt, setPrompt] = useState("")
   const [isSending, setSending] = useState(false)
+  const [config, setConfig] = useState<DeepSeekConfig>({
+    provider: "deepseek",
+    apiKey: "",
+    baseURL: "https://api.deepseek.com/anthropic",
+    model: "deepseek-v4-flash",
+  })
+  const [isSavingConfig, setSavingConfig] = useState(false)
+  const [configMessage, setConfigMessage] = useState("")
 
   const activeTitle = useMemo(
     () => sessions.find((session) => session.id === activeSession)?.title ?? "No session",
@@ -32,6 +48,12 @@ export function App() {
     void fetch(`${serverURL}/session`)
       .then((res) => res.json())
       .then((data) => setSessions(data.sessions ?? []))
+
+    void fetch(`${serverURL}/config/model`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.config) setConfig(data.config)
+      })
   }, [])
 
   useEffect(() => {
@@ -76,6 +98,22 @@ export function App() {
     setSending(false)
   }
 
+  async function saveConfig() {
+    setSavingConfig(true)
+    setConfigMessage("")
+    const res = await fetch(`${serverURL}/config/model`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(config),
+    })
+    const data = await res.json()
+    if (data.config) {
+      setConfig(data.config)
+      setConfigMessage("DeepSeek config saved")
+    }
+    setSavingConfig(false)
+  }
+
   return (
     <main className="grid h-screen grid-cols-[260px_1fr] bg-background text-foreground">
       <aside className="border-r bg-muted/30">
@@ -89,6 +127,31 @@ export function App() {
           </Button>
         </div>
         <div className="p-2">
+          <section className="mb-3 rounded-lg border bg-card/70 p-3">
+            <div className="mb-3 text-sm font-semibold">DeepSeek</div>
+            <div className="space-y-2">
+              <Input
+                value={config.model}
+                onChange={(event) => setConfig({ ...config, model: event.target.value })}
+                placeholder="Model"
+              />
+              <Input
+                value={config.baseURL}
+                onChange={(event) => setConfig({ ...config, baseURL: event.target.value })}
+                placeholder="Base URL"
+              />
+              <Input
+                value={config.apiKey}
+                onChange={(event) => setConfig({ ...config, apiKey: event.target.value })}
+                placeholder="API Key"
+                type="password"
+              />
+              <Button className="w-full" size="sm" disabled={isSavingConfig} onClick={saveConfig}>
+                Save model config
+              </Button>
+              <div className="min-h-4 text-xs text-muted-foreground">{configMessage}</div>
+            </div>
+          </section>
           {sessions.map((session) => (
             <button
               key={session.id}
@@ -125,9 +188,13 @@ export function App() {
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
               placeholder="Ask mini-opencode to work on your project..."
-              disabled={!activeSession || isSending}
+              disabled={!activeSession || isSending || config.apiKey.trim().length === 0}
             />
-            <Button className="h-auto px-4" disabled={!activeSession || isSending} onClick={sendPrompt}>
+            <Button
+              className="h-auto px-4"
+              disabled={!activeSession || isSending || config.apiKey.trim().length === 0}
+              onClick={sendPrompt}
+            >
               <Send className="h-4 w-4" />
             </Button>
           </div>

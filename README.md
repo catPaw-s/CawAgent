@@ -22,10 +22,11 @@ npm install
 npm run dev
 ```
 
-Set `ANTHROPIC_API_KEY` before sending prompts through the provider-backed runner.
+Set your DeepSeek config in the app sidebar before sending prompts.
+The app stores it in `.mini-opencode/config.json`.
 
-Optional provider overrides:
+Optional startup defaults:
 
-- `ANTHROPIC_BASE_URL`
-- `ANTHROPIC_MODEL`
-
+- `DEEPSEEK_API_KEY`
+- `DEEPSEEK_BASE_URL`
+- `DEEPSEEK_MODEL`

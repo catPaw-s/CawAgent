@@ -1,5 +1,5 @@
 import { createID, type MessageID, type SessionID } from "@mini-opencode/schema"
-import type { Message, SessionEvent, SessionInfo } from "@mini-opencode/protocol"
+import type { DeepSeekConfig, Message, SessionEvent, SessionInfo } from "@mini-opencode/protocol"
 import { createDefaultProvider, type Provider } from "@mini-opencode/provider"
 
 type StoredSession = {
@@ -14,7 +14,7 @@ export type CoreRuntime = {
     readonly list: () => readonly SessionInfo[]
     readonly create: () => SessionInfo
     readonly get: (sessionID: SessionID) => StoredSession | undefined
-    readonly prompt: (sessionID: SessionID, prompt: string) => Promise<void>
+    readonly prompt: (sessionID: SessionID, prompt: string, config: DeepSeekConfig) => Promise<void>
   }
   readonly events: {
     readonly subscribe: (sessionID: SessionID, listener: Listener) => () => void
@@ -64,7 +64,7 @@ export function createCore(input: { provider?: Provider } = {}): CoreRuntime {
         return session.info
       },
       get: (sessionID) => sessions.get(sessionID),
-      prompt: async (sessionID, prompt) => {
+      prompt: async (sessionID, prompt, config) => {
         const session = sessions.get(sessionID)
         if (!session) throw new Error(`Unknown session: ${sessionID}`)
         session.info.updatedAt = Date.now()
@@ -73,7 +73,9 @@ export function createCore(input: { provider?: Provider } = {}): CoreRuntime {
 
         try {
           for await (const event of provider.stream({
-            model: process.env.ANTHROPIC_MODEL ?? "claude-3-5-haiku-latest",
+            model: config.model,
+            apiKey: config.apiKey,
+            baseURL: config.baseURL,
             messages: session.messages.map((message) => ({ role: message.role, content: message.content })),
           })) {
             if (event.type === "text-delta") {

@@ -30,6 +30,19 @@ export const PromptRequest = z.object({
 })
 export type PromptRequest = z.infer<typeof PromptRequest>
 
+export const DeepSeekConfig = z.object({
+  provider: z.literal("deepseek"),
+  apiKey: z.string(),
+  baseURL: z.string().url(),
+  model: z.string().min(1),
+})
+export type DeepSeekConfig = z.infer<typeof DeepSeekConfig>
+
+export const DeepSeekConfigResponse = z.object({
+  config: DeepSeekConfig,
+})
+export type DeepSeekConfigResponse = z.infer<typeof DeepSeekConfigResponse>
+
 export const ToolCall = z.object({
   id: ToolCallID,
   name: z.string(),

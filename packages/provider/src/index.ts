@@ -23,6 +23,8 @@ export type ProviderEvent = ProviderTextDelta | ProviderDone
 export type Provider = {
   readonly stream: (input: {
     readonly model: string
+    readonly apiKey: string
+    readonly baseURL?: string
     readonly messages: readonly ProviderMessage[]
     readonly tools?: readonly ProviderTool[]
   }) => AsyncIterable<ProviderEvent>
@@ -44,9 +46,10 @@ export function createAnthropicProvider(): Provider {
     async *stream(input) {
       const { createAnthropic } = await import("@ai-sdk/anthropic")
       const { streamText } = await import("ai")
+      if (input.apiKey.trim().length === 0) throw new Error("DeepSeek API key is not configured")
       const anthropic = createAnthropic({
-        apiKey: process.env.ANTHROPIC_API_KEY,
-        baseURL: process.env.ANTHROPIC_BASE_URL,
+        apiKey: input.apiKey,
+        baseURL: input.baseURL,
       })
       const result = streamText({
         model: anthropic(input.model),
