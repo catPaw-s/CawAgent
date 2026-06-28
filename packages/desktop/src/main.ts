@@ -13,7 +13,7 @@ function createWindow() {
     },
   })
 
-  void mainWindow.loadURL(process.env.MINI_OPENCODE_RENDERER_URL ?? "http://127.0.0.1:5173")
+  void mainWindow.loadURL(process.env.MINI_OPENCODE_RENDERER_URL ?? "http://127.0.0.1:53173")
 }
 
 app.whenReady().then(() => {

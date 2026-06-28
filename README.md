@@ -22,6 +22,8 @@ npm install
 npm run dev
 ```
 
+The renderer runs on `http://127.0.0.1:53173` and the local API runs on `http://127.0.0.1:43110`.
+
 Set your DeepSeek config in the app sidebar before sending prompts.
 The app stores it in `.mini-opencode/config.json`.
 
