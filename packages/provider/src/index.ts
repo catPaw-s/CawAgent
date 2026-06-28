@@ -28,20 +28,31 @@ export type Provider = {
   }) => AsyncIterable<ProviderEvent>
 }
 
-export function createOpenAIProvider(): Provider {
+function toAnthropicRole(message: ProviderMessage) {
+  if (message.role === "system") return "system"
+  if (message.role === "assistant") return "assistant"
+  return "user"
+}
+
+function toAnthropicContent(message: ProviderMessage) {
+  if (message.role !== "tool") return message.content
+  return `Tool result:\n${message.content}`
+}
+
+export function createAnthropicProvider(): Provider {
   return {
     async *stream(input) {
-      const { createOpenAI } = await import("@ai-sdk/openai")
+      const { createAnthropic } = await import("@ai-sdk/anthropic")
       const { streamText } = await import("ai")
-      const openai = createOpenAI({
-        apiKey: process.env.OPENAI_API_KEY,
-        baseURL: process.env.OPENAI_BASE_URL,
+      const anthropic = createAnthropic({
+        apiKey: process.env.ANTHROPIC_API_KEY,
+        baseURL: process.env.ANTHROPIC_BASE_URL,
       })
       const result = streamText({
-        model: openai(input.model),
+        model: anthropic(input.model),
         messages: input.messages.map((message) => ({
-          role: message.role === "tool" ? "user" : message.role,
-          content: message.content,
+          role: toAnthropicRole(message),
+          content: toAnthropicContent(message),
         })),
       })
 
@@ -52,3 +63,5 @@ export function createOpenAIProvider(): Provider {
     },
   }
 }
+
+export const createDefaultProvider = createAnthropicProvider

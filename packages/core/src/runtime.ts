@@ -1,6 +1,6 @@
 import { createID, type MessageID, type SessionID } from "@mini-opencode/schema"
 import type { Message, SessionEvent, SessionInfo } from "@mini-opencode/protocol"
-import { createOpenAIProvider, type Provider } from "@mini-opencode/provider"
+import { createDefaultProvider, type Provider } from "@mini-opencode/provider"
 
 type StoredSession = {
   readonly info: SessionInfo
@@ -22,7 +22,7 @@ export type CoreRuntime = {
 }
 
 export function createCore(input: { provider?: Provider } = {}): CoreRuntime {
-  const provider = input.provider ?? createOpenAIProvider()
+  const provider = input.provider ?? createDefaultProvider()
   const sessions = new Map<SessionID, StoredSession>()
   const listeners = new Map<SessionID, Set<Listener>>()
 
@@ -73,7 +73,7 @@ export function createCore(input: { provider?: Provider } = {}): CoreRuntime {
 
         try {
           for await (const event of provider.stream({
-            model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+            model: process.env.ANTHROPIC_MODEL ?? "claude-3-5-haiku-latest",
             messages: session.messages.map((message) => ({ role: message.role, content: message.content })),
           })) {
             if (event.type === "text-delta") {

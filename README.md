@@ -8,7 +8,7 @@ A small desktop-first coding agent inspired by opencode's package boundaries.
 - `packages/app`: React + Vite renderer UI with shadcn-style components.
 - `packages/server`: Express local API.
 - `packages/core`: Session, runner, tools, permissions, and storage.
-- `packages/provider`: Vercel AI SDK model adapter.
+- `packages/provider`: Vercel AI SDK model adapter, defaulting to Anthropic Messages.
 - `packages/protocol`: HTTP and event contracts shared by app/server/core.
 - `packages/schema`: Shared schema helpers and IDs.
 
@@ -19,4 +19,9 @@ npm install
 npm run dev
 ```
 
-Set `OPENAI_API_KEY` before sending prompts through the provider-backed runner.
+Set `ANTHROPIC_API_KEY` before sending prompts through the provider-backed runner.
+
+Optional provider overrides:
+
+- `ANTHROPIC_BASE_URL`
+- `ANTHROPIC_MODEL`
