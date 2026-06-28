@@ -15,6 +15,10 @@ The core architecture is modeled after opencode to build the follow-up
 - `packages/protocol`: HTTP and event contracts shared by app/server/core.
 - `packages/schema`: Shared schema helpers and IDs.
 
+## Docs
+
+Project notes and learning material live in [`docs`](./docs).
+
 ## Development
 
 ```sh
