@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "packages/app/src/styles.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@mini-opencode/app/components",
+    "utils": "@mini-opencode/app/lib/utils",
+    "ui": "@mini-opencode/app/components/ui",
+    "lib": "@mini-opencode/app/lib",
+    "hooks": "@mini-opencode/app/hooks"
+  },
+  "iconLibrary": "lucide"
+}

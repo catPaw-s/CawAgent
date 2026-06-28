@@ -1,0 +1,22 @@
+# mini-opencode
+
+A small desktop-first coding agent inspired by opencode's package boundaries.
+
+## Packages
+
+- `packages/desktop`: Electron shell. Starts the local server and loads the app.
+- `packages/app`: React + Vite renderer UI with shadcn-style components.
+- `packages/server`: Express local API.
+- `packages/core`: Session, runner, tools, permissions, and storage.
+- `packages/provider`: Vercel AI SDK model adapter.
+- `packages/protocol`: HTTP and event contracts shared by app/server/core.
+- `packages/schema`: Shared schema helpers and IDs.
+
+## Development
+
+```sh
+npm install
+npm run dev
+```
+
+Set `OPENAI_API_KEY` before sending prompts through the provider-backed runner.
